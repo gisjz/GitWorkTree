@@ -1,0 +1,56 @@
+### Test OData Endpoints
+
+### Get all Authors
+GET https://localhost:5001/odata/Authors
+Accept: application/json
+
+### Get a specific Author by ID
+GET https://localhost:5001/odata/Authors(1)
+Accept: application/json
+
+### Get Authors with their Books expanded
+GET https://localhost:5001/odata/Authors?$expand=Books
+Accept: application/json
+
+### Get all Books
+GET https://localhost:5001/odata/Books
+Accept: application/json
+
+### Get a specific Book by ID
+GET https://localhost:5001/odata/Books(1)
+Accept: application/json
+
+### Get Books with filter (books over $30)
+GET https://localhost:5001/odata/Books?$filter=Price gt 30
+Accept: application/json
+
+### Get Books ordered by price
+GET https://localhost:5001/odata/Books?$orderby=Price desc
+Accept: application/json
+
+### Get Books with Author expanded
+GET https://localhost:5001/odata/Books?$expand=Author
+Accept: application/json
+
+### Get all Sales
+GET https://localhost:5001/odata/Sales
+Accept: application/json
+
+### Get a specific Sale by ID
+GET https://localhost:5001/odata/Sales(1)
+Accept: application/json
+
+### Get Sales with Book and Author expanded
+GET https://localhost:5001/odata/Sales?$expand=Book($expand=Author)
+Accept: application/json
+
+### Get Sales with filter (sales over $100)
+GET https://localhost:5001/odata/Sales?$filter=TotalAmount gt 100
+Accept: application/json
+
+### Get count of all Books
+GET https://localhost:5001/odata/Books/$count
+Accept: application/json
+
+### Test Swagger UI
+GET https://localhost:5001/swagger/index.html
